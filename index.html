@@ -11,6 +11,7 @@ Hintergrundgrafik: eigenes Werk (Bildungshexe).
 Eingebettete Schriften (unverändert), SIL Open Font License 1.1:
  Cinzel Decorative – Copyright (c) 2012 Natanael Gama, Reserved Font Name 'Cinzel'
  Source Sans 3 – Copyright 2010-2020 Adobe, Reserved Font Name 'Source'
+QR-Code: Bibliothek qrcode-generator, Copyright (c) 2009 Kazuhiko Arase, MIT-Lizenz. Der Begriff QR Code ist eine eingetragene Marke der DENSO WAVE INCORPORATED.
 Eingebettete Programmbibliothek: PeerJS (MIT-Lizenz) – Lizenztext:
 Copyright (c) 2015 Michelle Bu and Eric Zhang, http://peerjs.com
 
@@ -273,6 +274,2410 @@ th{background:#0f2a52;color:var(--gold2);font-weight:700}
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},el=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eh=()=>Math.random().toString(36).slice(2),eu={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ef=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eu,this.browser=ed.getBrowser(),this.browserVersion=ed.getVersion(),this.pack=s,this.unpack=i,this.supports=function(){let e,t={browser:ed.isBrowserSupported(),webRTC:ed.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eu),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!ed.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=el,this.randomToken=eh}};"use strict";var em=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},e_={},eg=Object.prototype.hasOwnProperty,ey="~";function eC(){}function ev(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eb(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var s=new ev(n,r||e,i),o=ey?ey+t:t;return e._events[o]?e._events[o].fn?e._events[o]=[e._events[o],s]:e._events[o].push(s):(e._events[o]=s,e._eventsCount++),e}function eT(e,t){0==--e._eventsCount?e._events=new eC:delete e._events[t]}function eS(){this._events=new eC,this._eventsCount=0}Object.create&&(eC.prototype=Object.create(null),new eC().__proto__||(ey=!1)),eS.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eg.call(e,t)&&n.push(ey?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eS.prototype.listeners=function(e){var t=ey?ey+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,s=Array(i);r<i;r++)s[r]=n[r].fn;return s},eS.prototype.listenerCount=function(e){var t=ey?ey+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eS.prototype.emit=function(e,t,n,r,i,s){var o=ey?ey+e:e;if(!this._events[o])return!1;var a,c,p=this._events[o],d=arguments.length;if(p.fn){switch(p.once&&this.removeListener(e,p.fn,void 0,!0),d){case 1:return p.fn.call(p.context),!0;case 2:return p.fn.call(p.context,t),!0;case 3:return p.fn.call(p.context,t,n),!0;case 4:return p.fn.call(p.context,t,n,r),!0;case 5:return p.fn.call(p.context,t,n,r,i),!0;case 6:return p.fn.call(p.context,t,n,r,i,s),!0}for(c=1,a=Array(d-1);c<d;c++)a[c-1]=arguments[c];p.fn.apply(p.context,a)}else{var l,h=p.length;for(c=0;c<h;c++)switch(p[c].once&&this.removeListener(e,p[c].fn,void 0,!0),d){case 1:p[c].fn.call(p[c].context);break;case 2:p[c].fn.call(p[c].context,t);break;case 3:p[c].fn.call(p[c].context,t,n);break;case 4:p[c].fn.call(p[c].context,t,n,r);break;default:if(!a)for(l=1,a=Array(d-1);l<d;l++)a[l-1]=arguments[l];p[c].fn.apply(p[c].context,a)}}return!0},eS.prototype.on=function(e,t,n){return eb(this,e,t,n,!1)},eS.prototype.once=function(e,t,n){return eb(this,e,t,n,!0)},eS.prototype.removeListener=function(e,t,n,r){var i=ey?ey+e:e;if(!this._events[i])return this;if(!t)return eT(this,i),this;var s=this._events[i];if(s.fn)s.fn!==t||r&&!s.once||n&&s.context!==n||eT(this,i);else{for(var o=0,a=[],c=s.length;o<c;o++)(s[o].fn!==t||r&&!s[o].once||n&&s[o].context!==n)&&a.push(s[o]);a.length?this._events[i]=1===a.length?a[0]:a:eT(this,i)}return this},eS.prototype.removeAllListeners=function(e){var t;return e?(t=ey?ey+e:e,this._events[t]&&eT(this,t)):(this._events=new eC,this._eventsCount=0),this},eS.prototype.off=eS.prototype.removeListener,eS.prototype.addListener=eS.prototype.on,eS.prefixed=ey,eS.EventEmitter=eS,e_=eS;var ek=function(e){return e.Data="data",e.Media="media",e}({}),eR=function(e){return e.BrowserIncompatible="browser-incompatible",e.Disconnected="disconnected",e.InvalidID="invalid-id",e.InvalidKey="invalid-key",e.Network="network",e.PeerUnavailable="peer-unavailable",e.SslUnavailable="ssl-unavailable",e.ServerError="server-error",e.SocketError="socket-error",e.SocketClosed="socket-closed",e.UnavailableID="unavailable-id",e.WebRTC="webrtc",e}({}),eP=function(e){return e.NegotiationFailed="negotiation-failed",e.ConnectionClosed="connection-closed",e}({}),ew=function(e){return e.NotOpenYet="not-open-yet",e.MessageToBig="message-too-big",e}({}),eE=function(e){return e.Binary="binary",e.BinaryUTF8="binary-utf8",e.JSON="json",e.None="raw",e}({}),ex=function(e){return e.Message="message",e.Disconnected="disconnected",e.Error="error",e.Close="close",e}({}),eD=function(e){return e.Heartbeat="HEARTBEAT",e.Candidate="CANDIDATE",e.Offer="OFFER",e.Answer="ANSWER",e.Open="OPEN",e.Error="ERROR",e.IdTaken="ID-TAKEN",e.InvalidKey="INVALID-KEY",e.Leave="LEAVE",e.Expire="EXPIRE",e}({});let eI="1.5.5";class eM extends e_.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+eI),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),em.log("Server message received:",t)}catch(t){em.log("Invalid server message",e.data);return}this.emit(ex.Message,t)},this._socket.onclose=e=>{this._disconnected||(em.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(ex.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),em.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen())return void em.log("Cannot send heartbeat, because socket closed");let e=JSON.stringify({type:eD.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id)return void this._messagesQueue.push(e);if(!e.type)return void this.emit(ex.Error,"Invalid message");if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,s=5e3){super(),this.pingInterval=s,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class eO{startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===ek.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){em.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;em.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(em.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:eD.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":em.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(eP.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":em.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(eP.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":em.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},em.log("Listening for data channel"),e.ondatachannel=e=>{em.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},em.log("Listening for remote stream"),e.ontrack=e=>{em.log("Received remote stream");let r=e.streams[0],s=i.getConnection(t,n);s.type===ek.Media&&this._addStreamToMediaConnection(r,s)}}cleanup(){em.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);em.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===ek.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:eD.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();em.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:eD.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;em.log("Setting remote description",t);try{await n.setRemoteDescription(t),em.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(eR.WebRTC,e),em.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){em.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),em.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(eR.WebRTC,e),em.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(em.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return em.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){em.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eL extends e_.EventEmitter{emitError(e,t){em.error("Error:",t),this.emit("error",new eA(`${e}`,t))}}class eA extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class ej extends eL{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eB extends ej{get type(){return ek.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){em.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case eD.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case eD.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:em.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream)return void em.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eB.ID_PREFIX+ef.randomToken(),this._negotiator=new eO(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eB.ID_PREFIX="mc_";class eU{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:s}=this._options,o=new URL(`${t}://${n}:${r}${i}${s}/${e}`);return o.searchParams.set("ts",`${Date.now()}${Math.random()}`),o.searchParams.set("version",eI),fetch(o.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){em.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ef.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ef.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw em.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eF extends ej{get type(){return ek.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{em.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){return this.open?this._send(e,t):void this.emitError(ew.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.")}async handleMessage(e){let t=e.payload;switch(e.type){case eD.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case eD.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:em.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eF.ID_PREFIX+eh(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new eO(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eF.ID_PREFIX="dc_",eF.MAX_BUFFERED_AMOUNT=8388608;class eN extends eF{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eF.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return em.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class ez extends eN{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n)return"close"===n.type?void this.close():void this._handleChunk(t);this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=s(e);return n instanceof Promise?this._send_blob(n):!t&&n.byteLength>this.chunker.chunkedMTU?void this._sendChunks(n):void this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU)return void this._sendChunks(t);this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(em.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=eE.Binary,this._chunkedData={}}}class e$ extends eN{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=eE.None}}class eV extends eN{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type)return void this.close();this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ef.chunkedMTU)return void this.emitError(ew.MessageToBig,"Message too big for JSON channel");this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=eE.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eG extends eL{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eM(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(ex.Message,e=>{this._handleMessage(e)}),e.on(ex.Error,e=>{this._abort(eR.SocketError,e)}),e.on(ex.Disconnected,()=>{this.disconnected||(this.emitError(eR.Network,"Lost connection to server."),this.disconnect())}),e.on(ex.Close,()=>{this.disconnected||this._abort(eR.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case eD.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case eD.Error:this._abort(eR.ServerError,n.msg);break;case eD.IdTaken:this._abort(eR.UnavailableID,`ID "${this.id}" is taken`);break;case eD.InvalidKey:this._abort(eR.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case eD.Leave:em.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case eD.Expire:this.emitError(eR.PeerUnavailable,`Could not connect to peer ${r}`);break;case eD.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),em.warn(`Offer received for existing Connection ID:${e}`)),n.type===ek.Media){let i=new eB(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else{if(n.type!==ek.Data)return void em.warn(`Received malformed connection type:${n.type}`);let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n)return void em.warn(`You received a malformed message from ${r} of type ${t}`);let i=n.connectionId,s=this.getConnection(r,i);s&&s.peerConnection?s.handleMessage(e):i?this._storeMessage(i,e):em.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t)return void em.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");let r=new eB(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){em.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){em.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(em.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;em.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)em.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else em.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(eR.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:e$,json:eV,binary:ez,"binary-utf8":ez,default:ez},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ef.CLOUD_HOST,port:ef.CLOUD_PORT,path:"/",key:eG.DEFAULT_KEY,token:ef.randomToken(),config:ef.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ef.CLOUD_HOST?this._options.secure=ef.isSecure():this._options.host==ef.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&em.setLogFunction(this._options.logFunction),em.logLevel=this._options.debug||0,this._api=new eU(t),this._socket=this._createServerConnection(),!ef.supports.audioVideo&&!ef.supports.data)return void this._delayedAbort(eR.BrowserIncompatible,"The current browser does not support WebRTC");if(n&&!ef.validateId(n))return void this._delayedAbort(eR.InvalidID,`ID "${n}" is invalid`);n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(eR.ServerError,e))}}eG.DEFAULT_KEY="peerjs",window.peerjs={Peer:eG,util:ef},window.Peer=eG})();
 
 </script>
+<script>//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+</script>
+<script>/* ===== Verbindungsbaukasten (Bildungshexe) =====
+   Schulnetz-Transport über Spielserver.ps1, QR-Code, Verbindungscheck, Ergebnisdateien.
+   Erwartet vorher: qrcode-generator (MIT, Kazuhiko Arase) als globale Funktion qrcode. */
+const VB = (function(){
+  const lan = /[?&]lan=1/.test(location.search) && /^https?:/.test(location.protocol);
+  const qs = k => new URLSearchParams(location.search).get(k);
+  /* ---- Schulnetz: Nachrichten über den Spielserver weiterreichen ---- */
+  const chain = {};
+  function post(to, m){ chain[to] = (chain[to] || Promise.resolve()).then(() => fetch("/lan/send?to=" + encodeURIComponent(to), { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(m) })).catch(() => {}); }
+  function poll(me, cb, ms, up, down){ let fails = 0, ok = false, stop = false;
+    const loop = () => { if (stop) return; fetch("/lan/poll?me=" + encodeURIComponent(me) + "&_=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); })
+      .then(a => { fails = 0; if (!ok) { ok = true; up && up(); } a.forEach(m => { try { cb(m); } catch (e) { console.error(e); } }); })
+      .catch(() => { fails++; if (fails === 3) { ok = false; down && down(); } })
+      .finally(() => setTimeout(loop, ms)); };
+    loop(); return { stop(){ stop = true; } }; }
+  function lanInfo(){ if (!/^https?:/.test(location.protocol)) return Promise.resolve(null);
+    return Promise.race([fetch("/lan/info", { cache: "no-store" }).then(r => { if (!r.ok) throw 0; return r.json(); }), new Promise((_, r) => setTimeout(r, 2500))]).catch(() => null); }
+  /* ---- QR-Code ---- */
+  function qrImg(text, px){ try { const q = qrcode(0, "M"); q.addData(text); q.make(); return q.createImgTag(Math.max(2, Math.floor(px / q.getModuleCount())), 0).replace("<img", '<img style="background:#fff;padding:10px;border-radius:8px;image-rendering:pixelated"'); } catch (e) { return ""; } }
+  /* ---- Ergebnisdateien ---- */
+  function pruef(s){ let h = 5381; s = "bildungshexe|" + s; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function sign(o){ const c = { ...o }; delete c.pruef; c.pruef = pruef(JSON.stringify(c)); return c; }
+  function echt(o){ const c = { ...o }; const p = c.pruef; delete c.pruef; return pruef(JSON.stringify(c)) === p; }
+  function download(name, obj){ const b = new Blob([JSON.stringify(obj, null, 1)], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+  function readFiles(files){ return Promise.all([...files].map(f => f.text().then(t => { try { return { name: f.name, d: JSON.parse(t) }; } catch (e) { return { name: f.name, d: null }; } }))); }
+  function safeName(s){ return String(s || "Team").replace(/[^A-Za-z0-9ÄÖÜäöüßÁÉÍÓÚáéíóúñÑ]+/g, "_").slice(0, 30); }
+  /* ---- Verbindungscheck ---- */
+  function geraet(){ const u = navigator.userAgent, touchMac = /Macintosh/.test(u) && navigator.maxTouchPoints > 1;
+    if (/iPad/.test(u) || touchMac) return { n: "iPad", ios: 1 }; if (/iPhone|iPod/.test(u)) return { n: "iPhone", ios: 1 }; if (/Android/.test(u)) return { n: "Android", mobil: 1 };
+    if (/CrOS/.test(u)) return { n: "Chromebook" }; if (/Windows/.test(u)) return { n: "Windows", win: 1 }; if (/Macintosh/.test(u)) return { n: "Mac" }; return { n: "Linux" }; }
+  function internet(){ if (navigator.onLine === false) return Promise.resolve(false);
+    return Promise.race([fetch("https://bildungshexe.github.io/Verlag/assets/ordner_1.png?" + Date.now(), { mode: "no-cors", cache: "no-store" }).then(() => true), new Promise(r => setTimeout(() => r(false), 7000))]).catch(() => false); }
+  function peerTest(){ return new Promise(res => { if (typeof Peer === "undefined") return res({ sig: false, err: "PeerJS fehlt" });
+    let a, b, done = false; const fin = r => { if (done) return; done = true; try { a && a.destroy(); b && b.destroy(); } catch (e) {} res(r); };
+    setTimeout(() => fin({ sig: !!(a && a.open), p2p: false, err: a && a.open ? "keine Direktverbindung" : "Zeitüberschreitung" }), 12000);
+    try { a = new Peer(); a.on("error", e => fin({ sig: !!a.open, p2p: false, err: e.type })); a.on("connection", c => c.on("data", d => { if (d === "ping") c.send("pong"); }));
+      a.on("open", id => { b = new Peer(); b.on("error", e => fin({ sig: true, p2p: false, err: e.type })); b.on("open", () => { const c = b.connect(id, { reliable: true }); c.on("open", () => c.send("ping")); c.on("data", d => { if (d === "pong") fin({ sig: true, p2p: true }); }); }); }); }
+    catch (e) { fin({ sig: false, err: String(e.message || e) }); } }); }
+  function stunTest(){ return new Promise(res => { if (!window.RTCPeerConnection) return res(null); let pc; try { pc = new RTCPeerConnection({ iceServers: [{ urls: "stun:stun.l.google.com:19302" }] }); } catch (e) { return res(null); }
+    let s = false; const fin = () => { try { pc.close(); } catch (e) {} res(s); }; pc.onicecandidate = e => { if (e.candidate && / typ srflx /.test(e.candidate.candidate)) { s = true; fin(); } else if (!e.candidate) fin(); };
+    pc.createDataChannel("t"); pc.createOffer().then(o => pc.setLocalDescription(o)).catch(fin); setTimeout(fin, 6000); }); }
+  async function check(){ const G = geraet(); const [ln, net] = await Promise.all([lanInfo(), internet()]);
+    const [pt, st] = net ? await Promise.all([peerTest(), stunTest()]) : [{ sig: false, err: "kein Internet" }, null];
+    return { G, ln, net, pt, st, adr: ln ? (ln.ips || []).map(ip => "http://" + ip + ":" + ln.port) : [] }; }
+  /* ---- Texte ---- */
+  const T = {
+    de: { t: "Welche Spielwege gehen hier?", wait: "Prüfe …", again: "Erneut prüfen",
+      ein: ["🖥️", "Ein Rechner, Teams reihum", "Alle spielen an diesem Gerät am Beamer, ein Team nach dem anderen."],
+      solo: ["📄", "Einzelspieler, Ergebnisse sammeln", "Jedes Team spielt allein, auch zu anderen Zeiten, und speichert eine Ergebnisdatei. Du liest alle Dateien ein und zeigst den Endstand."],
+      net: ["🌐", "Mehrspieler über das Internet", "Alle Teams spielen gleichzeitig auf eigenen Geräten. Braucht Internet und den Vermittlungsdienst PeerJS."],
+      lan: ["🏫", "Mehrspieler im Schulnetz", "Wie Mehrspieler, aber ohne Internet: Ein Windows-Rechner ist der Spielserver (Spielserver_starten.cmd)."],
+      ok: "möglich", warn: "unsicher", no: "nicht möglich", tip: "Tipp:",
+      einOk: "Braucht weder Internet noch Netzwerk.",
+      soloOk: a => "Die Teams öffnen " + (a ? "<b>" + a + "/solo</b> (Spielserver läuft)" : "diese Spielleitungs-Datei auf ihrem Gerät") + " und wählen „Einzelspieler“. Auf iPads geht das nur über den Spielserver.",
+      noNet: "Dieses Gerät hat kein Internet. Nimm den Schulnetz-Modus, Einzelspieler oder „Ein Rechner“.",
+      blocked: e => "Internet geht, aber der Vermittlungsdienst ist gesperrt (Meldung: " + e + "). Die Schul-IT kann 0.peerjs.com (Port 443) freigeben. Bis dahin: Schulnetz-Modus oder Einzelspieler.",
+      noP2p: "Der Vermittlungsdienst antwortet, aber Geräte können sich nicht direkt verbinden (Firewall). Schulnetz-Modus oder Einzelspieler sind sicherer.",
+      stun: "Klappt, wenn alle Geräte im selben Netz sind. Sind Lehrer- und Schülergeräte in getrennten Netzen, finden sie sich vielleicht nicht.",
+      netOk: "Die Teams scannen den QR-Code am Beamer.",
+      lanOk: a => "Spielserver läuft. Die Teams scannen den QR-Code oder öffnen <b>" + a + "</b>.",
+      lanWin: "Im Spielordner <b>Spielserver_starten.cmd</b> doppelklicken. Fragt Windows nach der Firewall: „Zulassen“. Dann öffnet sich das Spiel neu, und dieser Punkt wird grün.",
+      lanMob: "Dieses Gerät kann kein Server sein. Den Spielserver auf einem Windows-Rechner starten.",
+      lanOther: "Der Spielserver läuft nur unter Windows.",
+      rec: { net: "<b>Empfehlung: Mehrspieler über das Internet.</b>", lan: "<b>Empfehlung: Mehrspieler im Schulnetz.</b>", netWarn: "<b>Empfehlung: Mehrspieler über das Internet</b> – wahrscheinlich möglich, wenn alle Geräte im selben Netz sind. Sicherer: Schulnetz-Modus.", lanTry: "<b>Empfehlung:</b> Internet-Mehrspieler geht hier nicht sicher. Probiere den <b>Schulnetz-Modus</b>, sonst <b>Einzelspieler</b> oder <b>Ein Rechner</b>.", rest: "<b>Empfehlung: Einzelspieler</b> oder <b>Ein Rechner, Teams reihum</b>." },
+      go: "Wählen", imp: "📥 Ergebnisdateien auswerten" },
+    es: { t: "¿Qué modos de juego funcionan aquí?", wait: "Comprobando …", again: "Comprobar otra vez",
+      ein: ["🖥️", "Un ordenador, equipos por turnos", "Todos juegan en este ordenador con el proyector, un equipo tras otro."],
+      solo: ["📄", "Individual, reunir resultados", "Cada equipo juega solo, también en otro momento, y guarda un archivo de resultados. Tú los cargas todos y proyectas la clasificación."],
+      net: ["🌐", "Multijugador por internet", "Todos los equipos juegan a la vez en sus tabletas. Hace falta internet y el servicio PeerJS."],
+      lan: ["🏫", "Multijugador en la red del colegio", "Como multijugador, pero sin internet: un ordenador con Windows hace de servidor (Spielserver_starten.cmd)."],
+      ok: "posible", warn: "inseguro", no: "no posible", tip: "Consejo:",
+      einOk: "No necesita ni internet ni red.",
+      soloOk: a => "Los equipos abren " + (a ? "<b>" + a + "/solo</b> (servidor activo)" : "este archivo del profesor en su dispositivo") + " y eligen «Individual». En iPad solo funciona con el servidor.",
+      noNet: "Este dispositivo no tiene internet. Usa la red del colegio, el modo individual o «Un ordenador».",
+      blocked: e => "Hay internet, pero el servicio PeerJS está bloqueado (" + e + "). El servicio técnico puede desbloquear 0.peerjs.com (puerto 443). Mientras tanto: red del colegio o individual.",
+      noP2p: "PeerJS responde, pero los dispositivos no pueden conectarse directamente (cortafuegos). Mejor: red del colegio o individual.",
+      stun: "Funciona si todos los dispositivos están en la misma red.",
+      netOk: "Los equipos escanean el código QR del proyector.",
+      lanOk: a => "El servidor funciona. Los equipos escanean el QR o abren <b>" + a + "</b>.",
+      lanWin: "Haz doble clic en <b>Spielserver_starten.cmd</b> en la carpeta del juego. Si Windows pregunta por el cortafuegos: «Permitir».",
+      lanMob: "Este dispositivo no puede ser servidor. Inicia el servidor en un ordenador con Windows.",
+      lanOther: "El servidor solo funciona con Windows.",
+      rec: { net: "<b>Recomendación: multijugador por internet.</b>", lan: "<b>Recomendación: multijugador en la red del colegio.</b>", netWarn: "<b>Recomendación: multijugador por internet</b> – probablemente funciona si todos están en la misma red.", lanTry: "<b>Recomendación:</b> internet no es seguro aquí. Prueba la <b>red del colegio</b>; si no, <b>individual</b> o <b>un ordenador</b>.", rest: "<b>Recomendación: individual</b> o <b>un ordenador, equipos por turnos</b>." },
+      go: "Elegir", imp: "📥 Evaluar archivos de resultados" } };
+  /* Karten zeichnen. act: {ein, solo, net, lan, imp} = JS-Ausdrücke für die Knöpfe; R = Ergebnis von check() oder null */
+  function cards(R, lang, act){ const L = T[lang || "de"]; const st = {};
+    const tip = t => `<div style="background:#fff6c8;color:#3a2a00;border-left:4px solid #d39b1b;padding:6px 9px;margin-top:6px;font-size:14px;line-height:1.35"><b>${L.tip}</b> ${t}</div>`;
+    let rec = "";
+    if (R) { const { G, ln, net, pt, st: s, adr } = R;
+      st.ein = ["ok", L.einOk]; st.solo = ["ok", L.soloOk(adr[0])];
+      st.net = !net ? ["no", tip(L.noNet)] : !pt.sig ? ["no", tip(L.blocked(pt.err || "?"))] : !pt.p2p ? ["warn", tip(L.noP2p)] : s === false ? ["warn", tip(L.stun)] : ["ok", L.netOk];
+      st.lan = ln ? ["ok", L.lanOk(adr.join(" / "))] : (G.ios || G.mobil) ? ["no", tip(L.lanMob)] : G.win ? ["warn", tip(L.lanWin)] : ["no", tip(L.lanOther)];
+      rec = st.net[0] === "ok" ? L.rec.net : st.lan[0] === "ok" ? L.rec.lan : st.net[0] === "warn" && pt.p2p ? L.rec.netWarn : st.lan[0] === "warn" ? L.rec.lanTry : L.rec.rest; }
+    const col = { ok: "#2d7a45", warn: "#c08612", no: "#a3261c", wait: "#777" };
+    const card = k => { const [ic, h, p] = L[k]; const s = st[k] || ["wait", ""]; const dis = k === "lan" && s[0] !== "ok";
+      return `<div style="flex:1 1 220px;background:#fffdf6;color:#222;border-radius:10px;border-top:8px solid ${col[s[0]]};padding:12px 14px;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 10px #0004">
+        <div style="font-size:28px;line-height:1">${ic}</div><b style="font-size:18px">${h}</b><div style="font-size:14.5px;line-height:1.35">${p}</div>
+        <span style="align-self:flex-start;background:${col[s[0]]};color:#fff;border-radius:10px;padding:2px 9px;font:bold 13px system-ui,sans-serif;margin:4px 0">${s[0] === "wait" ? L.wait : L[s[0]]}</span>
+        <div style="font-size:14px;line-height:1.35">${s[1]}</div><div style="flex:1"></div>
+        ${act[k] ? `<button type="button" ${dis ? "disabled" : ""} style="font:inherit;font-size:16px;padding:8px 12px;border:0;border-radius:8px;background:${dis ? "#aaa" : "#7a2e1d"};color:#fff;cursor:${dis ? "default" : "pointer"};margin-top:6px" onclick="${act[k]}">${L.go} ▶</button>` : ""}
+        ${k === "solo" && act.imp ? `<button type="button" style="font:inherit;font-size:15px;padding:7px 10px;border:0;border-radius:8px;background:#2d4a3a;color:#fff;cursor:pointer;margin-top:6px" onclick="${act.imp}">${L.imp}</button>` : ""}</div>`; };
+    return `<div style="margin:8px 0 4px;font-size:17px">${R ? rec : "⏳ " + L.wait} <button type="button" style="font:inherit;font-size:13px;padding:3px 8px;border-radius:6px;border:1px solid #999;background:#eee;color:#222;cursor:pointer;margin-left:6px" onclick="${act.again || ""}">${L.again}</button></div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">${["ein", "solo", "net", "lan"].map(card).join("")}</div>`; }
+  return { lan, qs, post, poll, lanInfo, qrImg, sign, echt, download, readFiles, safeName, check, cards, T };
+})();
+</script>
 <script>
 "use strict";
 const G = {"title": "Der große Weihnachtsflug", "home": {"name": "Engelskirchen", "lat": 50.99, "lon": 7.42}, "route": {"5": [[50.99, 7.42], [64.15, -21.94], [41.39, 2.17], [50.45, 30.52], [35.68, 139.69], [1.87, 202.64], [17.06, 263.27], [10.48, 293.1], [50.99, 367.42]], "3": [[50.99, 7.42], [64.15, -21.94], [41.39, 2.17], [35.68, 139.69], [1.87, 202.64], [17.06, 263.27], [10.48, 293.1], [50.99, 367.42]]}, "map": {"lat0": 84.0, "lat1": -58.0}, "stages": {"5": [{"name": "Nordlichter", "emoji": "🌌", "where": "Nordeuropa", "lat": 64.15, "lon": -21.94}, {"name": "Mitten in Europa", "emoji": "🏰", "where": "Europa", "lat": 41.39, "lon": 2.17}, {"name": "Nach Osten", "emoji": "🏮", "where": "Osteuropa und Asien", "lat": 35.68, "lon": 139.69}, {"name": "Über die Datumsgrenze", "emoji": "🌴", "where": "Pazifik", "lat": 1.87, "lon": -157.36}, {"name": "Amerika und Heimflug", "emoji": "🌎", "where": "Amerika", "lat": 10.48, "lon": -66.9}], "3": [{"name": "Europa", "emoji": "🏰", "where": "Europa", "lat": 41.39, "lon": 2.17}, {"name": "Asien und Pazifik", "emoji": "🏮", "where": "Asien und Pazifik", "lat": 35.68, "lon": 139.69}, {"name": "Amerika und Heimflug", "emoji": "🌎", "where": "Amerika", "lat": 10.48, "lon": -66.9}]}}; /* Karte, Route, Etappen – keine Spielinhalte */
@@ -423,6 +2828,7 @@ function home(){ const saved = LS.get("wf2_host"); const ps = LS.get("wf2_player
   <div class="card" style="max-width:760px;margin:24px auto">
     <h2>Wer bist du?</h2>
     ${IS_LEIT ? `<div class="row" style="margin-top:14px"><button class="btn big gold" onclick="hostSetup()">🖥️ Spielleitung (Lehrkraft am Beamer)</button></div>` : ""}
+    ${canHost ? `<div class="row" style="margin-top:14px"><button class="btn big ice" onclick="hostSetup('solo')">📄 Einzelspieler: Unser Team spielt allein</button></div>` : ""}
     <div class="row" style="margin-top:14px"><button class="btn big ${IS_LEIT ? "ice" : "gold"}" onclick="joinScreen()">📱 Als Team mitspielen (Tablet)</button></div>
     ${saved && saved.phase && saved.phase !== "end" && canHost ? `<div class="row" style="margin-top:16px"><button class="btn light" onclick="hostResume()">↻ Laufendes Spiel fortsetzen (Raum ${esc(saved.code || "Beamer")})</button></div>` : ""}
     ${ps && ps.code ? `<div class="row" style="margin-top:10px"><button class="btn light" onclick="joinScreen(true)">↻ Wieder verbinden als ${esc(ps.icon)} ${esc(ps.name)} (Raum ${esc(ps.code)})</button></div>` : ""}
@@ -436,8 +2842,10 @@ function loadData(inp){ const f = inp.files && inp.files[0]; if (!f) return; con
   r.onerror = () => { $("#lderr").textContent = "Die Datei konnte nicht gelesen werden."; }; r.readAsText(f); }
 
 /* ================= Vernetzung ================= */
-const NET = { bc: /[?#&]bc\b/.test(location.href) };
+const NET = { bc: /[?#&]bc\b/.test(location.href), lan: VB.lan };
 function hostNet(code, on){ /* on: {open, msg(cid,m), close(cid), err(e)} */
+  if (H && H.cfg && H.cfg.mode === "lan") { const pl = VB.poll("h-" + code, x => { if (x && x.from) on.msg(x.from, x.m); }, 300, () => on.open(), () => on.err({ type: "lan" }));
+    return { send(cid, m){ VB.post(cid, m); }, destroy(){ pl.stop(); } }; }
   if (NET.bc) { const ch = new BroadcastChannel("wf2-" + code); ch.onmessage = e => { const m = e.data; if (m.to !== "host") return; if (m.m && m.m.t === "bye") { on.close(m.from); return; } on.msg(m.from, m.m); }; setTimeout(on.open, 50);
     return { send(cid, m){ ch.postMessage({ to: cid, m }); }, destroy(){ ch.close(); } }; }
   const conns = {}; let peer;
@@ -449,6 +2857,7 @@ function hostNet(code, on){ /* on: {open, msg(cid,m), close(cid), err(e)} */
   start();
   return { send(cid, m){ const c = conns[cid]; if (c && c.open) { try { c.send(JSON.stringify(m)); } catch (e) {} } }, destroy(){ try { peer.destroy(); } catch (e) {} } }; }
 function playerNet(code, on){ /* on: {open, msg(m), lost, err(e)} */
+  if (NET.lan) { const me = "p" + rid(); VB.poll(me, m => on.msg(m), 450, () => on.open(), () => on.lost()); return { send(m){ VB.post("h-" + code, { from: me, m }); } }; }
   if (NET.bc) { const me = "p" + rid(); const ch = new BroadcastChannel("wf2-" + code); ch.onmessage = e => { const m = e.data; if (m.to === me) on.msg(m.m); }; setTimeout(on.open, 50);
     return { send(m){ ch.postMessage({ to: "host", from: me, m }); } }; }
   let peer = null, conn = null, alive = true;
@@ -462,26 +2871,25 @@ function playerNet(code, on){ /* on: {open, msg(m), lost, err(e)} */
 
 /* ================= SPIELLEITUNG ================= */
 let H = null, HN = null, HT = null, BEAM = null;
-function hostSetup(){ if (!ensureData()) return home(); app(`<div class="brand">${esc(D.title)}<small>Spiel einrichten</small></div>
+function hostSetup2(m){ if (!ensureData()) return home(); app(`<div class="brand">${esc(D.title)}<small>Schritt 2 von 2: Einstellungen</small></div>
   <div class="card" style="max-width:880px;margin:18px auto">
-   <div class="field"><span class="t">Wie spielt ihr?</span><div class="seg"><input type="radio" name="md" id="md1" value="net" checked><label for="md1">📱 Mit Tablets (vernetzt, Internet nötig)</label><input type="radio" name="md" id="md2" value="beamer"><label for="md2">🖥️ Nur Beamer (ohne Vernetzung)</label></div><div class="note">Im Beamer-Modus spielen die Teams nacheinander am Lehrer-Gerät bzw. Whiteboard.</div></div>
+   <div class="field"><div class="note" style="font-size:17px;color:inherit">${m === "solo" ? L_.soloInfo : `<b>Spielweg:</b> ` + ({net:"🌐 Mehrspieler über das Internet",lan:"🏫 Mehrspieler im Schulnetz",beamer:"🖥️ Ein Rechner, Teams reihum"})[m]} ${IS_LEIT ? `<a href="#" style="margin-left:10px" onclick="hostSetup();return false">↩ anderen Spielweg wählen</a>` : ""}</div><input type="radio" name="md" value="${m}" checked style="display:none"></div>
    <div class="field"><span class="t">Länge</span><div class="seg"><input type="radio" name="st" id="st3" value="3"><label for="st3">3 Etappen (ca. 35–45 Min)</label><input type="radio" name="st" id="st5" value="5" checked><label for="st5">5 Etappen (ca. 60–75 Min)</label></div></div>
    <div class="field"><span class="t">Niveau (für alle Teams gleich)</span><div class="seg">${[1,2,3].map(l => `<input type="radio" name="lv" id="lv${l}" value="${l}" ${l === 2 ? "checked" : ""}><label for="lv${l}">${D.levels[l].icon} ${D.levels[l].name}</label>`).join("")}</div></div>
    <div class="field"><span class="t">Extras</span><div class="seg"><input type="checkbox" id="cu" checked><label for="cu">🌬️ Aufholhilfe (Rückenwind für die hinteren Teams)</label><input type="checkbox" id="jk" checked><label for="jk">🦌 Joker „Rentier leihen“</label></div></div>
-   <div class="row" style="margin-top:18px"><button class="btn light" onclick="home()">Zurück</button><span class="sp"></span><button class="btn big gold" onclick="hostCreate()">Spiel eröffnen ✨</button></div></div>`); }
+   <div class="row" style="margin-top:18px"><button class="btn light" onclick="home()">Zurück</button><span class="sp"></span><button class="btn big gold" onclick="hostCreate()">Spiel eröffnen ✨</button></div></div>`); { const cu = $("#cu"); if (cu && m === "solo") cu.closest(".field").style.display = "none"; } }
 function val(n){ const e = document.querySelector(`input[name=${n}]:checked`); return e ? e.value : null; }
 function newCode(){ const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 5; i++) s += A[Math.floor(Math.random() * A.length)]; return s; }
 function hostCreate(){ const cfg = { mode: val("md"), stages: +val("st"), lv: +val("lv"), catchup: $("#cu").checked, joker: $("#jk").checked };
   const rounds = []; D.stages[cfg.stages].forEach((st, si) => st.rounds.forEach(r => rounds.push({ si, kind: r[0], key: r[1] })));
-  H = { cfg, code: cfg.mode === "net" ? newCode() : null, teams: {}, order: [], rounds, ri: -1, phase: "lobby", cur: null, log: [] };
-  hostStart(); }
+  H = { cfg, code: NETM(cfg) ? newCode() : null, teams: {}, order: [], rounds, ri: -1, phase: "lobby", cur: null, log: [] }; H.hist = []; if (cfg.mode === "solo") { cfg.catchup = false; cfg.joker = false; return soloTeam(); } hostStart(); }
 function hostResume(){ if (!ensureData()) return home(); H = LS.get("wf2_host"); if (!H) return home(); hostStart(true); }
 function save(){ const c = H.cur ? { ...H.cur } : null; LS.set("wf2_host", { ...H, cur: c }); }
-function hostStart(resume){ if (H.cfg.mode === "net") { const status = t => { const e = $("#nst"); if (e) e.innerHTML = t; };
+function hostStart(resume){ if (NETM()) { const status = t => { const e = $("#nst"); if (e) e.innerHTML = t; };
     HN = hostNet(H.code, { open(){ status("🟢 Raum ist offen – Teams können beitreten."); H.netOk = true; }, msg: hostMsg, close: cid => { const t = Object.values(H.teams).find(x => x.cid === cid); if (t) { t.online = false; hostRender(); } },
       err(e){ if (e && e.type === "unavailable-id") { H.code = newCode(); save(); HN.destroy(); hostStart(); return; } status("🔴 Verbindungsproblem (" + esc(e && e.type || e) + "). Internet prüfen – oder im Beamer-Modus spielen."); } });
     Object.values(H.teams).forEach(t => t.online = false); }
-  if (resume && H.phase === "round" && H.cur && H.cfg.mode === "net") { clearTimeout(HT); HT = setTimeout(() => { if (H.phase === "round") closeRound(); }, Math.max(0, H.cur.end - Date.now()) + 2500); }
+  if (resume && H.phase === "round" && H.cur && NETM()) { clearTimeout(HT); HT = setTimeout(() => { if (H.phase === "round") closeRound(); }, Math.max(0, H.cur.end - Date.now()) + 2500); }
   hostRender(); }
 function teamsArr(){ return H.order.map(id => H.teams[id]); }
 function maxSoFar(){ return Math.max(1, (H.ri + 1) * 100); }
@@ -508,7 +2916,7 @@ function hostMsg(cid, m){ if (!m || !m.t) return;
 function takeAnswer(id, a){ const sc = score(H.cur, a); let pts = sc.pts; const t = H.teams[id];
   if (H.cfg.catchup && H.cur.behind && H.cur.behind.includes(id) && pts > 0) { pts = Math.min(Math.round(pts * 1.2), pts + 20); sc.wind = true; }
   H.cur.answers[id] = { a, pts, info: sc.info, wind: !!sc.wind }; save(); hostRender();
-  if (H.cfg.mode === "net" && H.order.every(x => H.cur.answers[x] || !H.teams[x].online)) setTimeout(() => { if (H.phase === "round") closeRound(); }, 1200); }
+  if (NETM() && H.order.every(x => H.cur.answers[x] || !H.teams[x].online)) setTimeout(() => { if (H.phase === "round") closeRound(); }, 1200); }
 function jokerTarget(){ if (!H.cfg.joker || H.order.length < 2) return null; const s = standings(); return s[s.length - 1].id; }
 function useJoker(id){ const tg = jokerTarget(); const t = H.teams[id]; if (!tg || !t || !t.joker || tg === id) return; t.joker = false; H.teams[tg].score += 15; t.score += 5; H.log.push(t.icon + " " + t.name + " hat " + H.teams[tg].icon + " " + H.teams[tg].name + " ein Rentier geliehen!"); save(); bcast({ t: "state", phase: "stage", ...stBlock(), jokerTarget: jokerTarget(), log: H.log.slice(-3) }); hostRender(); }
 function startStageOrRound(){ const next = H.ri + 1; if (next >= H.rounds.length) { H.phase = "end"; save(); bcast({ t: "end", ...stBlock() }); hostRender(); return; }
@@ -516,11 +2924,11 @@ function startStageOrRound(){ const next = H.ri + 1; if (next >= H.rounds.length
   startRound(); }
 function startRound(){ H.ri++; const r = H.rounds[H.ri]; const R = buildRound(r.kind, r.key, H.cfg.lv); const s = standings(); const k = Math.floor(s.length / 3);
   H.cur = { ...R, answers: {}, end: Date.now() + R.pub.dur * 1000, behind: H.ri > 0 && k > 0 ? s.slice(-k).map(x => x.id) : [] }; H.phase = "round"; save();
-  if (H.cfg.mode === "net") { bcast({ t: "round", ri: H.ri, pub: R.pub, left: R.pub.dur }); clearTimeout(HT); HT = setTimeout(() => { if (H.phase === "round") closeRound(); }, R.pub.dur * 1000 + 2500); }
+  if (NETM()) { bcast({ t: "round", ri: H.ri, pub: R.pub, left: R.pub.dur }); clearTimeout(HT); HT = setTimeout(() => { if (H.phase === "round") closeRound(); }, R.pub.dur * 1000 + 2500); }
   else BEAM = { queue: H.order.slice() };
   hostRender(); }
 function closeRound(){ clearTimeout(HT); if (!H.cur) return; H.order.forEach(id => { if (!H.cur.answers[id]) H.cur.answers[id] = { a: null, pts: 0, info: "keine Antwort" }; H.teams[id].score += H.cur.answers[id].pts; });
-  H.phase = "reveal"; save(); if (H.cfg.mode === "net") teamsArr().forEach(t => { if (t.cid) HN.send(t.cid, revealMsg(t.id)); }); hostRender(); }
+  (H.hist = H.hist || []).push({ k: H.cur.pub.kind, ti: H.cur.pub.title, p: Object.fromEntries(H.order.map(id => [id, H.cur.answers[id].pts])) }); H.phase = "reveal"; save(); if (NETM()) teamsArr().forEach(t => { if (t.cid) HN.send(t.cid, revealMsg(t.id)); }); hostRender(); }
 function revealMsg(id){ const a = H.cur.answers[id] || { pts: 0, info: "" }; const s = standings(); return { t: "reveal", ri: H.ri, pts: a.pts, info: a.info, wind: a.wind, rank: s.findIndex(x => x.id === id) + 1, of: s.length, sol: solText(H.cur), fact: H.cur.sol.fact, src: H.cur.sol.src, kind: H.cur.pub.kind, ...stBlock() }; }
 function afterReveal(){ const next = H.ri + 1; if (next >= H.rounds.length || H.rounds[next].si !== H.rounds[H.ri].si) { H.phase = "stage"; save(); bcast({ t: "state", phase: "stage", ...stBlock(), jokerTarget: jokerTarget(), log: H.log.slice(-3) }); hostRender(); }
   else startStageOrRound(); }
@@ -529,19 +2937,19 @@ function confirmBox(){ ov(`<div class="card"><h2>Spiel wirklich beenden?</h2><p>
 function rankTable(cls){ const s = standings(); return `<table class="rank ${cls || ""}">${s.map((t, i) => `<tr><td>${i + 1}.</td><td><span class="emo" style="font-size:24px">${t.icon}</span> ${esc(t.name)}</td><td class="pts" style="text-align:right">${fmtInt(t.score)}</td></tr>`).join("")}</table>`; }
 function goalBar(){ const g = classGoal(); const p = Math.min(100, Math.round(100 * g.got / g.goal)); return `<div class="row"><b>🎁 Gemeinsames Ziel der Klasse:</b><span class="sp"></span><b>${fmtInt(g.got)} / ${fmtInt(g.goal)} Geschenke</b></div><div class="bar" style="margin-top:6px"><div style="width:${p}%"></div></div>`; }
 function bigMap(){ return mapHTML("bm", routeHTML(H.cfg.stages) + sleighsHTML(H.cfg.stages, standings())); }
-function hostRender(){ if (!H) return; const st = D.stages[H.cfg.stages]; const lvl = D.levels[H.cfg.lv];
-  const top = `<div class="row"><div class="brand" style="font-size:30px;text-align:left;margin:0">${esc(D.title)}</div><span class="sp"></span><span class="chip"><span class="emo">${lvl.icon}</span>${lvl.name}</span>${H.code ? `<span class="chip">Raum <b style="letter-spacing:.1em">${H.code}</b></span>` : `<span class="chip">🖥️ Beamer-Modus</span>`}<button class="btn small light" onclick="hostEnd()">✖</button></div>`;
-  if (H.phase === "lobby") { const net = H.cfg.mode === "net";
-    app(`${top}<div class="dark">${net ? `<p style="text-align:center;margin:0">Tablets: <b>${/^https?:/.test(location.protocol) && !NET.bc ? esc(location.host + location.pathname.replace(/index\.html$/, "")) : ADDR}</b> öffnen${/^https?:/.test(location.protocol) && !NET.bc ? "" : " (oder die Schüler-Datei)"} → <b>„Als Team mitspielen“</b> → Raumcode eingeben:</p><div class="code">${H.code}</div><p style="text-align:center" id="nst">${H.netOk ? "🟢 Raum ist offen – Teams können beitreten." : "⏳ Raum wird geöffnet …"}</p>` : `<h3>Teams anlegen</h3><div class="row"><input type="text" id="tn" placeholder="Teamname" maxlength="22"><select id="ti">${ICONS.map(i => `<option>${i}</option>`).join("")}</select><button class="btn small gold" onclick="beamAddTeam()">+ Team</button></div>`}</div>
+function hostRender0(){ if (!H) return; const st = D.stages[H.cfg.stages]; const lvl = D.levels[H.cfg.lv];
+  const top = `<div class="row"><div class="brand" style="font-size:30px;text-align:left;margin:0">${esc(D.title)}</div><span class="sp"></span><span class="chip"><span class="emo">${lvl.icon}</span>${lvl.name}</span>${H.code ? `<span class="chip">Raum <b style="letter-spacing:.1em">${H.code}</b></span>` : `<span class="chip">${H.cfg.mode === "solo" ? "📄 Einzelspieler" : H.cfg.mode === "import" ? "📥 Auswertung" : "🖥️ Beamer-Modus"}</span>`}${NETM() && H.code ? `<button class="btn small ice" onclick="qrShow()">📱 QR</button>` : ""}<button class="btn small light" onclick="hostEnd()">✖</button></div>`;
+  if (H.phase === "lobby") { const net = NETM();
+    app(`${top}<div class="dark">${net ? `<p style="text-align:center;margin:0">Tablets: <b>${/^https?:/.test(location.protocol) && !NET.bc ? esc(location.host + location.pathname.replace(/index\.html$/, "")) : ADDR}</b> öffnen${/^https?:/.test(location.protocol) && !NET.bc ? "" : " (oder die Schüler-Datei)"} → <b>„Als Team mitspielen“</b> → Raumcode eingeben:</p><div class="code">${H.code}</div><div id="qrz" style="text-align:center;margin:6px 0"></div><p style="text-align:center" id="nst">${H.netOk ? "🟢 Raum ist offen – Teams können beitreten." : "⏳ Raum wird geöffnet …"}</p>` : `<h3>Teams anlegen</h3><div class="row"><input type="text" id="tn" placeholder="Teamname" maxlength="22"><select id="ti">${ICONS.map(i => `<option>${i}</option>`).join("")}</select><button class="btn small gold" onclick="beamAddTeam()">+ Team</button></div>`}</div>
       <div class="dark"><h3>Teams (${H.order.length}/10)</h3><div class="chips">${teamsArr().map(t => `<span class="chip ${t.online || !net ? "" : "off"}"><span class="emo">${t.icon}</span>${esc(t.name)}</span>`).join("") || '<span class="note">Noch keine Teams …</span>'}</div></div>
       <div class="row"><span class="note">${st.length} Etappen · ${H.rounds.length} Runden · Niveau ${lvl.icon} ${lvl.name}</span><span class="sp"></span><button class="btn big gold" ${H.order.length ? "" : "disabled"} onclick="startStageOrRound()">Los geht's! 🛷</button></div>`); return; }
   if (H.phase === "stageintro" || H.phase === "stage") { const si = H.phase === "stageintro" ? H.stageI : H.rounds[H.ri].si; const s = st[si]; const intro = H.phase === "stageintro";
-    const jt = jokerTarget(); const jk = !intro && H.cfg.joker && jt ? `<div class="dark"><b>🦌 Joker „Rentier leihen“:</b> Ein Team kann einmal im Spiel dem Schlusslicht ${H.teams[jt].icon} ${esc(H.teams[jt].name)} helfen (+15 Punkte für das Schlusslicht, +5 für das hilfsbereite Team). ${H.cfg.mode === "net" ? "Die Teams tippen dazu auf ihrem Tablet." : ""}<div class="chips" style="margin-top:8px">${teamsArr().filter(t => t.id !== jt && t.joker).map(t => H.cfg.mode === "net" ? `<span class="chip">${t.icon} ${esc(t.name)}</span>` : `<button class="btn small ice" onclick="useJoker('${t.id}')">${t.icon} ${esc(t.name)} hilft</button>`).join("")}</div>${(H.log || []).slice(-3).map(l => `<div>✨ ${esc(l)}</div>`).join("")}</div>` : "";
+    const jt = jokerTarget(); const jk = !intro && H.cfg.joker && jt ? `<div class="dark"><b>🦌 Joker „Rentier leihen“:</b> Ein Team kann einmal im Spiel dem Schlusslicht ${H.teams[jt].icon} ${esc(H.teams[jt].name)} helfen (+15 Punkte für das Schlusslicht, +5 für das hilfsbereite Team). ${NETM() ? "Die Teams tippen dazu auf ihrem Tablet." : ""}<div class="chips" style="margin-top:8px">${teamsArr().filter(t => t.id !== jt && t.joker).map(t => NETM() ? `<span class="chip">${t.icon} ${esc(t.name)}</span>` : `<button class="btn small ice" onclick="useJoker('${t.id}')">${t.icon} ${esc(t.name)} hilft</button>`).join("")}</div>${(H.log || []).slice(-3).map(l => `<div>✨ ${esc(l)}</div>`).join("")}</div>` : "";
     app(`${top}<div class="dark"><h2><span class="emo">${s.emoji}</span> ${intro ? "Etappe " + (si + 1) + ": " : "Etappe geschafft: "}${esc(s.name)}</h2>${intro ? `<p class="task">Die Schlitten fliegen weiter – Ziel: ${esc(s.where)}.</p>` : ""}${bigMap()}<div style="margin-top:10px">${goalBar()}</div></div>
       <div class="row" style="align-items:flex-start"><div class="dark" style="flex:1;min-width:280px">${rankTable()}</div>${jk ? `<div style="flex:1;min-width:280px">${jk}</div>` : ""}</div>
       <div class="row"><span class="sp"></span><button class="btn big gold" onclick="${intro ? "startRound()" : "startStageOrRound()"}">${intro ? "Etappe starten ▶" : (H.ri + 1 >= H.rounds.length ? "Zur Siegerehrung 🏆" : "Weiterfliegen 🛷")}</button></div>`); return; }
   if (H.phase === "round") { const p = H.cur.pub; const n = H.ri + 1;
-    if (H.cfg.mode === "beamer") { const q = H.order; const nextT = q.find(id => !H.cur.answers[id]);
+    if (!NETM()) { const q = H.order; const nextT = q.find(id => !H.cur.answers[id]);
       app(`${top}<div class="dark"><div class="row"><span class="kind"><span class="emo">${p.icon}</span>${esc(p.title)}</span><span class="note">Runde ${n} von ${H.rounds.length}</span></div><p class="task">${esc(p.text)}</p></div>
         <div class="dark"><b>Reihenfolge:</b><div class="chips" style="margin-top:8px">${teamsArr().map(t => `<span class="chip ${H.cur.answers[t.id] ? "done" : ""}"><span class="emo">${t.icon}</span>${esc(t.name)}${H.cur.answers[t.id] ? " ✔" : ""}</span>`).join("")}</div></div>
         <div class="row"><button class="btn light" onclick="closeRound()">Runde beenden</button><span class="sp"></span>${nextT ? `<button class="btn big gold" onclick="beamPlay('${nextT}')">${H.teams[nextT].icon} ${esc(H.teams[nextT].name)} ist dran ▶</button>` : `<button class="btn big gold" onclick="closeRound()">Auflösung zeigen ✨</button>`}</div>`); return; }
@@ -564,7 +2972,7 @@ function hostRender(){ if (!H) return; const st = D.stages[H.cfg.stages]; const 
 }
 /* Beamer-Modus */
 function beamAddTeam(){ const n = ($("#tn").value || "").trim(); if (!n) return; const icon = $("#ti").value; if (H.order.length >= 10) return; const t = { id: "t" + rid(), name: n.slice(0, 22), icon, score: 0, joker: true, online: true }; H.teams[t.id] = t; H.order.push(t.id); save(); hostRender(); }
-function beamPlay(id){ const t = H.teams[id]; ov(`<div class="card" style="text-align:center"><h2><span class="emo">${t.icon}</span> ${esc(t.name)} ist dran!</h2><p>Alle anderen schauen bitte weg 🙈 – wenn ihr bereit seid:</p><button class="btn big gold" id="go">Los!</button></div>`);
+function beamPlay(id){ const t = H.teams[id]; if (H.cfg.mode === "solo") { ov(`<div class="card"></div>`); playRound(H.cur.pub, h => { $("#ovc").innerHTML = h; }, a => { takeAnswer(id, a); ovClose(); closeRound(); }, t); return; } ov(`<div class="card" style="text-align:center"><h2><span class="emo">${t.icon}</span> ${esc(t.name)} ist dran!</h2><p>Alle anderen schauen bitte weg 🙈 – wenn ihr bereit seid:</p><button class="btn big gold" id="go">Los!</button></div>`);
   $("#go").onclick = () => { playRound(H.cur.pub, h => { $("#ovc").innerHTML = h; }, a => { takeAnswer(id, a); ov(`<div class="card" style="text-align:center"><h2>✔ Abgegeben!</h2><button class="btn gold" onclick="ovClose()">Weiter</button></div>`); }, t); }; }
 
 /* ================= TEAM ================= */
@@ -572,7 +2980,7 @@ let P = null, PN = null;
 function joinScreen(re){ const ps = LS.get("wf2_player") || {}; const taken = [];
   app(`<div class="brand">${esc(D.title)}<small>Als Team mitspielen</small></div>
   <div class="card" style="max-width:720px;margin:18px auto">
-    <div class="field"><span class="t">Raumcode (steht am Beamer)</span><input type="text" id="jc" maxlength="5" style="font-size:30px;letter-spacing:.2em;text-transform:uppercase;width:220px" value="${esc(ps.code || "")}"></div>
+    <div class="field"><span class="t">Raumcode (steht am Beamer)</span><input type="text" id="jc" maxlength="5" style="font-size:30px;letter-spacing:.2em;text-transform:uppercase;width:220px" value="${esc(VB.qs("code") || ps.code || "")}"></div>
     <div class="field"><span class="t">Teamname</span><input type="text" id="jn" maxlength="22" style="width:100%" value="${esc(ps.name || "")}" placeholder="z. B. Die Rentierflüsterer"></div>
     <div class="field"><span class="t">Euer Zeichen</span><div class="icons">${ICONS.map(i => `<button class="emo ${ps.icon === i ? "sel" : ""}" data-i="${i}">${i}</button>`).join("")}</div></div>
     <p class="note" id="jm"></p>
@@ -599,7 +3007,53 @@ function playerMsg(m){ if (!m) return;
   if (m.t === "reveal") { app(`${pTop()}<div class="card" style="text-align:center"><h2>${m.pts >= 80 ? "🌟 Super!" : m.pts >= 40 ? "👍 Gut gemacht!" : "❄️ Weiter geht's!"}</h2><div class="code" style="font-size:64px;color:#0f2a52;text-shadow:none">+${m.pts}</div><p>${esc(m.info)}${m.wind ? " · 🌬️ Rückenwind +20 %" : ""}</p><p><b>${m.sol || ""}</b></p><div class="fact" style="text-align:left">💡 ${esc(m.fact)}</div><p class="task">Platz ${m.rank} von ${m.of}</p></div>`); return; }
   if (m.t === "end") { const me = m.standings.findIndex(x => x.id === P.teamId); app(`${pTop()}<div class="card" style="text-align:center"><h1>${me === 0 ? "🏆 Ihr habt gewonnen!" : "🎉 Geschafft!"}</h1><p class="task">Platz ${me + 1} von ${m.standings.length} mit ${fmtInt(m.standings[me] ? m.standings[me].score : 0)} Punkten.</p><p>${m.goal.got >= m.goal.goal ? "🎁 Und die ganze Klasse hat alle Geschenke ausgeliefert!" : "🎁 Das Klassenziel war knapp verfehlt – nächstes Mal!"}</p><p class="note">Frohe Weihnachten in aller Welt!</p></div>`); LS.del("wf2_player"); return; }
 }
-home();
+/* ===== Vier Spielwege · QR-Code · Einzelspieler · Auswertung (Bildungshexe) ===== */
+const L_ = {"wie": "Wie spielt ihr?", "net": "🌐 Internet (Tablets)", "lan": "🏫 Schulnetz (Spielserver)", "ein": "🖥️ Ein Rechner, Teams reihum", "solo": "📄 Einzelspieler", "lanOff": "Schulnetz geht nur, wenn das Spiel über Spielserver_starten.cmd geöffnet wurde.", "soloInfo": "<b>Einzelspieler:</b> Euer Team spielt allein an diesem Gerät. Stellt Länge und Niveau so ein, wie es eure Lehrkraft sagt. Am Ende speichert ihr eine Ergebnisdatei und gebt sie der Lehrkraft.", "soloBtn": "Einzelspieler: Unser Team spielt allein", "soloH": "Wie heißt euer Team?", "tname": "Teamname", "ticon": "Euer Zeichen", "los": "Los geht's! 🛷", "needName": "Bitte einen Teamnamen eingeben.", "scan": "Mit der Tablet-Kamera scannen – oder öffnen:", "scanH": "Einsteigen: QR-Code scannen", "code": "Raumcode", "solo_chip": "Einzelspieler", "ausw_chip": "Auswertung", "saveH": "💾 Ergebnis speichern", "saveP": "Die Ergebnisdatei wurde gerade heruntergeladen (Ordner „Downloads“ bzw. Dateien-App). Gebt sie eurer Lehrkraft, z. B. über die Lernplattform, per USB-Stick oder AirDrop.", "saveB": "Ergebnisdatei noch einmal speichern", "file": "Weihnachtsflug_Ergebnis_", "impNone": "Keine passende Ergebnisdatei gefunden.", "warnCfg": "⚠ Andere Länge oder anderes Niveau gespielt:", "warnBad": "Nicht lesbar:", "warnManip": "⚠ hinter dem Namen = Datei wurde nachträglich verändert.", "auswH": "📊 Auswertung: Wo lief es gut, wo schlecht?", "auswK": "Aufgabenart", "auswN": "Runden", "auswP": "erreicht", "auswHint": "Oben stehen die Aufgabenarten, die der Klasse am schwersten fielen."}, SPK = "wf2", LANG = "de";
+let VBR = null, VBRUN = false;
+function hostSetup(m){ if (m) return hostSetup2(m); if (!ensureData()) return home();
+  app(`<div class="brand">${esc(D.title)}<small>Schritt 1 von 2: Wie spielt ihr?</small></div><div class="card" style="max-width:1040px;margin:18px auto"><div id="vbc"></div>
+   <input type="file" id="impf" accept=".json,application/json" multiple style="display:none" onchange="importResults(this.files)"><p class="note" id="impm"></p>
+   <div class="row" style="margin-top:12px"><button class="btn light" onclick="home()">Zurück</button></div></div>`); vbFill(); }
+function NETM(c){ c = c || (H && H.cfg) || {}; return c.mode === "net" || c.mode === "lan"; }
+function vbFill(){ const e = $("#vbc"); if (!e) return;
+  e.innerHTML = VB.cards(VBR, LANG, { ein: "hostSetup('beamer')", solo: "hostSetup('solo')", net: "hostSetup('net')", lan: "hostSetup('lan')", imp: "$('#impf').click()", again: "VBR=null;VBRUN=false;vbFill()" });
+  if (!VBR && !VBRUN) { VBRUN = true; VB.check().then(r => { VBR = r; vbFill(); }); } }
+function pickMode(m){ const r = document.querySelector(`input[name=md][value=${m}]`); if (r && !r.disabled) { r.checked = true; r.nextElementSibling && r.nextElementSibling.scrollIntoView({ block: "center", behavior: "smooth" }); } }
+function joinUrl(){ if (!H || !H.code) return Promise.resolve(null);
+  if (H.cfg.mode === "lan") return VB.lanInfo().then(i => i && i.ips && i.ips.length ? "http://" + i.ips[0] + ":" + i.port + "/?code=" + H.code : null);
+  return Promise.resolve("https://" + ADDR + "/?code=" + H.code); }
+function qrFill(){ if (!$("#qrz")) return; joinUrl().then(u => { const e = $("#qrz"); if (!u || !e) return; e.innerHTML = VB.qrImg(u, 250) + `<div class="note" style="text-align:center;color:inherit">${L_.scan} <b>${esc(u.replace(/^https?:\/\//, "").replace(/\/?\?code=.*$/, ""))}</b></div>`; }); }
+function qrShow(){ joinUrl().then(u => { if (u) ov(`<div class="card" style="text-align:center"><h2>${L_.scanH}</h2>${VB.qrImg(u, 420)}<p class="task">${L_.code}: <b style="letter-spacing:.15em">${H.code}</b></p><button class="btn gold" onclick="ovClose()">OK</button></div>`); }); }
+function hostRender(){ hostRender0(); if (!H) return; if (H.phase === "lobby") qrFill(); if (H.phase === "end") vbEnd(); }
+function soloTeam(){ ov(`<div class="card"><h2>${L_.soloH}</h2><div class="field"><span class="t">${L_.tname}</span><input type="text" id="stn" maxlength="22" style="width:100%"></div><div class="field"><span class="t">${L_.ticon}</span><div class="icons">${ICONS.map((i, k) => `<button class="emo ${k ? "" : "sel"}" data-i="${i}">${i}</button>`).join("")}</div></div><p class="note" id="stm"></p><div class="row"><span class="sp"></span><button class="btn big gold" id="stg">${L_.los}</button></div></div>`);
+  let icon = ICONS[0]; document.querySelectorAll("#ovc .icons button").forEach(b => b.onclick = () => { document.querySelectorAll("#ovc .icons button").forEach(x => x.classList.remove("sel")); b.classList.add("sel"); icon = b.dataset.i; });
+  $("#stg").onclick = () => { const n = ($("#stn").value || "").trim(); if (!n) { $("#stm").textContent = L_.needName; return; }
+    const t = { id: "t" + rid(), name: n.slice(0, 22), icon, score: 0, joker: false, online: true }; H.teams[t.id] = t; H.order.push(t.id); ovClose(); save(); hostStart(); startStageOrRound(); }; }
+function soloSave(){ const t = H && H.teams[H.order[0]]; if (!t) return;
+  const d = VB.sign({ spiel: D.title, sp: SPK, v: 1, datum: new Date().toISOString(), team: { name: t.name, icon: t.icon, score: t.score }, cfg: { stages: H.cfg.stages, lv: H.cfg.lv }, hist: (H.hist || []).map(x => ({ k: x.k, ti: x.ti, p: x.p[t.id] || 0 })) });
+  try { LS.set(SPK + "_solo_last", d); } catch (e) {}
+  VB.download(L_.file + VB.safeName(t.name) + "_" + d.datum.slice(0, 10) + ".json", d); }
+function auswertung(){ const h = H.hist || []; if (!h.length) return ""; const by = {};
+  h.forEach(x => { const b = by[x.ti] = by[x.ti] || { n: 0, s: 0, c: 0 }; b.n++; Object.values(x.p).forEach(v => { b.s += v; b.c++; }); });
+  const rows = Object.keys(by).map(k => ({ k, r: by[k].n, p: Math.round(by[k].s / Math.max(1, by[k].c)) })).sort((a, b) => a.p - b.p);
+  const nT = Math.max(1, H.order.length);
+  return `<h3>${L_.auswH}</h3><table>${`<tr><th style="text-align:left">${L_.auswK}</th><th>${L_.auswN}</th><th>${L_.auswP}</th></tr>`}${rows.map(x => `<tr><td>${esc(x.k)}</td><td style="text-align:center">${H.cfg.mode === "import" ? Math.round(x.r / nT) : x.r}</td><td style="text-align:right"><b>${x.p} %</b></td></tr>`).join("")}</table><p class="note">${L_.auswHint}</p>`; }
+function vbEnd(){ const a = $("#app"); if (!a || $("#vbend")) return; const box = document.createElement("div"); box.id = "vbend"; box.className = "dark"; let h = "";
+  if (H.cfg.mode === "solo") { h += `<h3>${L_.saveH}</h3><p>${L_.saveP}</p><button class="btn gold" onclick="soloSave()">💾 ${L_.saveB}</button>`; if (!H.saved) { H.saved = true; save(); setTimeout(soloSave, 500); } }
+  if (H.cfg.mode === "import") { if (H.warn && H.warn.length) h += `<p>${L_.warnCfg} ${H.warn.map(esc).join(", ")}</p>`; if (H.bad && H.bad.length) h += `<p>${L_.warnBad} ${H.bad.map(esc).join(", ")}</p>`; if (H.order.some(id => /⚠$/.test(H.teams[id].name))) h += `<p class="note">${L_.warnManip}</p>`; }
+  h += auswertung(); if (!h) return; box.innerHTML = h; a.appendChild(box); }
+function importResults(files){ VB.readFiles(files).then(arr => { const ok = arr.filter(x => x.d && x.d.sp === SPK && x.d.team && x.d.cfg), bad = arr.filter(x => !(x.d && x.d.sp === SPK && x.d.team && x.d.cfg)).map(x => x.name);
+  if (!ok.length) { const e = $("#impm"); if (e) e.textContent = L_.impNone; return; }
+  const c0 = ok[0].d.cfg; const cfg = { mode: "import", stages: D.stages[c0.stages] ? c0.stages : 5, lv: D.levels[c0.lv] ? c0.lv : 2, catchup: false, joker: false };
+  const rounds = []; D.stages[cfg.stages].forEach((st, si) => st.rounds.forEach(r => rounds.push({ si, kind: r[0], key: r[1] })));
+  if (HN) { try { HN.destroy(); } catch (e) {} HN = null; }
+  H = { cfg, code: null, teams: {}, order: [], rounds, ri: rounds.length - 1, phase: "end", cur: null, log: [], hist: [], warn: [], bad };
+  ok.forEach(x => { const d = x.d, id = "t" + rid(); let name = String(d.team.name || "Team").slice(0, 22); while (teamsArr().some(t => t.name.replace(/ ⚠$/, "") === name)) name += "²";
+    H.teams[id] = { id, name: name + (VB.echt(d) ? "" : " ⚠"), icon: d.team.icon || ICONS[0], score: Math.max(0, Math.round(+d.team.score || 0)), joker: false, online: true }; H.order.push(id);
+    (d.hist || []).forEach(z => H.hist.push({ k: z.k, ti: z.ti, p: { [id]: +z.p || 0 } }));
+    if (d.cfg.stages !== cfg.stages || d.cfg.lv !== cfg.lv) H.warn.push(name); });
+  hostRender(); }); }
+if (VB.qs("solo") && (IS_LEIT || LS.get(K_DATA))) hostSetup("solo"); else if (VB.qs("code") && !IS_LEIT) joinScreen(); else home();
 </script>
 </body>
 </html>
